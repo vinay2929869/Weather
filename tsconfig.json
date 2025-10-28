@@ -1,5 +1,5 @@
 {
   "extends": "@react-native/typescript-config",
-  "include": ["**/*.ts", "**/*.tsx", "src/store/store.ts"],
+  "include": ["**/*.ts", "**/*.tsx", "src/store/store.ts", "App.js"],
   "exclude": ["**/node_modules", "**/Pods"]
 }

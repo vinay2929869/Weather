@@ -1,11 +1,10 @@
 import axios from 'axios';
-import { WeatherData, ForecastDay } from '../store/types';
 
 const WEATHER_API_KEY = 'e913846565a2807f0767bf58a2774ceb';
 const BASE_URL = 'https://api.openweathermap.org/data/2.5';
 
 export const weatherService = {
-  async getCurrentWeather(location: string, unit: 'celsius' | 'fahrenheit'): Promise<WeatherData> {
+  async getCurrentWeather(location, unit) {
     try {
       const response = await axios.get(`${BASE_URL}/weather`, {
         params: {
@@ -23,10 +22,10 @@ export const weatherService = {
         }
       });
 
-      const forecast: ForecastDay[] = forecastResponse.data.list
-        .filter((item: any, index: number) => index % 8 === 0)
+      const forecast = forecastResponse.data.list
+        .filter((item, index) => index % 8 === 0)
         .slice(0, 5)
-        .map((item: any) => ({
+        .map((item) => ({
           date: new Date(item.dt * 1000).toLocaleDateString(),
           temperature: Math.round(item.main.temp),
           condition: item.weather[0].main
@@ -44,7 +43,7 @@ export const weatherService = {
     }
   },
 
-  getWeatherCondition(temperature: number, unit: 'celsius' | 'fahrenheit'): 'hot' | 'cold' | 'cool' {
+  getWeatherCondition(temperature, unit) {
     let tempInCelsius = temperature;
     
     if (unit === 'fahrenheit') {

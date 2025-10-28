@@ -1,26 +1,18 @@
-import React, { createContext, useContext, useReducer, ReactNode } from 'react';
-import { AppState, WeatherData, NewsArticle, AppSettings } from './types';
+import React, { createContext, useContext, useReducer } from 'react';
 
-const initialState: AppState = {
+const initialState = {
   weather: null,
   news: [],
   settings: {
     temperatureUnit: 'celsius',
     newsCategories: ['general'],
-    location: 'London'
+location: '' // ✅ Remove 'London' - make it empty
   },
   loading: false,
   error: null
 };
 
-type Action =
-  | { type: 'SET_LOADING'; payload: boolean }
-  | { type: 'SET_ERROR'; payload: string | null }
-  | { type: 'SET_WEATHER'; payload: WeatherData }
-  | { type: 'SET_NEWS'; payload: NewsArticle[] }
-  | { type: 'UPDATE_SETTINGS'; payload: Partial<AppSettings> };
-
-const appReducer = (state: AppState, action: Action): AppState => {
+const appReducer = (state, action) => {
   switch (action.type) {
     case 'SET_LOADING':
       return { ...state, loading: action.payload };
@@ -40,12 +32,9 @@ const appReducer = (state: AppState, action: Action): AppState => {
   }
 };
 
-const AppContext = createContext<{
-  state: AppState;
-  dispatch: React.Dispatch<Action>;
-} | undefined>(undefined);
+const AppContext = createContext(undefined);
 
-export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+export const AppProvider = ({ children }) => {
   const [state, dispatch] = useReducer(appReducer, initialState);
 
   return (
